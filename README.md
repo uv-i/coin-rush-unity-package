@@ -1,4 +1,4 @@
-# Coin Rush
+# Coin Rush — C# Teaching Demo
 ### Unity 6.3 + URP · 3D Top-Down Collector
 
 A complete Unity package built to teach C# fundamentals in a 2-hour live session.
