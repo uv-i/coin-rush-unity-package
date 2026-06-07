@@ -1,0 +1,15 @@
+{
+  "name": "com.uvinteractives.coinrush",
+  "version": "1.0.0",
+  "displayName": "Coin Rush",
+  "description": "A complete 3D top-down game built with Unity 6 + URP to teach C# fundamentals: variables, collections, casting, enums, interfaces, coroutines, events, and ScriptableObjects.",
+  "unity": "6000.0",
+  "author": {
+    "name": "UV Interactives"
+  },
+  "keywords": ["teaching", "csharp", "urp", "tutorial"],
+  "dependencies": {
+    "com.unity.ugui": "2.0.0",
+    "com.unity.textmeshpro": "3.0.6"
+  }
+}

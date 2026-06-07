@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coin Rush — Instructor Walkthrough Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3; --surface: #ffffff; --border: #e8e4db;
+    --text: #1a1917; --muted: #6b6860; --accent: #1a6b3c;
+    --warn: #92400e; --info: #1e3a8a;
+    --mono: 'IBM Plex Mono', monospace; --serif: 'Fraunces', serif;
+    --r: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  @media print { body { font-size: 12px; } .no-print { display: none; } }
+
+  body { background: var(--bg); color: var(--text); font-family: var(--serif); font-size: 16px; line-height: 1.75; }
+
+  .page { max-width: 820px; margin: 0 auto; padding: 48px 32px 80px; }
+
+  /* Cover */
+  .cover { border-bottom: 2px solid var(--text); padding-bottom: 32px; margin-bottom: 48px; }
+  .cover-tag { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .cover h1 { font-size: 48px; font-weight: 300; line-height: 1.1; margin-bottom: 8px; }
+  .cover h1 em { font-style: italic; font-weight: 300; }
+  .cover-sub { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+  .cover-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-family: var(--mono); font-size: 10px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 20px; color: var(--muted); }
+  .pill.green { border-color: #6ee7b7; color: var(--accent); background: #ecfdf5; }
+
+  /* Section headers */
+  h2 { font-size: 24px; font-weight: 500; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 17px; font-weight: 500; margin: 28px 0 10px; color: var(--text); }
+  h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px; }
+
+  p { margin-bottom: 12px; }
+  strong { font-weight: 500; }
+
+  /* Timeline */
+  .timeline { border-left: 2px solid var(--border); margin: 24px 0; padding-left: 24px; }
+  .tl-item { margin-bottom: 28px; position: relative; }
+  .tl-item::before {
+    content: attr(data-time);
+    font-family: var(--mono); font-size: 10px; font-weight: 600;
+    color: var(--surface); background: var(--accent);
+    padding: 2px 8px; border-radius: 20px;
+    position: absolute; left: -60px; top: 3px; white-space: nowrap;
+  }
+  .tl-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .tl-body { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .tl-body code { font-family: var(--mono); font-size: 12px; background: var(--border); padding: 1px 5px; border-radius: 3px; color: var(--text); }
+
+  /* Concept cards */
+  .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 20px 0 32px; }
+  .concept-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; }
+  .cc-label { font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: 4px; }
+  .cc-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .cc-where { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* File map */
+  .file-tree { background: #1a1917; border-radius: var(--r); padding: 20px 24px; margin: 16px 0 24px; font-family: var(--mono); font-size: 13px; line-height: 2; color: #c8c0b0; }
+  .ft-dir { color: #7fff6e; }
+  .ft-file { color: #c8c0b0; }
+  .ft-note { color: #4a5060; font-style: italic; }
+
+  /* Code */
+  .code-block { background: #1a1917; border-radius: var(--r); padding: 16px 20px; margin: 12px 0 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.75; overflow-x: auto; color: #c8c0b0; }
+  .kw { color: #b48eff; } .cm { color: #4a5060; font-style: italic; } .st { color: #ffd580; }
+  .fn { color: #7fff6e; } .tp { color: #3ecfff; } .nm { color: #ff8c42; }
+
+  /* Callouts */
+  .callout { border-left: 3px solid; padding: 12px 16px; border-radius: 0 var(--r) var(--r) 0; margin: 16px 0; font-size: 14px; }
+  .callout.tip  { border-color: var(--accent); background: #ecfdf5; color: #14532d; }
+  .callout.warn { border-color: #d97706;       background: #fffbeb; color: var(--warn); }
+  .callout.info { border-color: #3b82f6;       background: #eff6ff; color: var(--info); }
+  .callout strong { font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* Step list */
+  .steps { counter-reset: step; list-style: none; }
+  .steps li { counter-increment: step; display: flex; gap: 14px; margin-bottom: 16px; font-size: 14px; }
+  .steps li::before {
+    content: counter(step); min-width: 26px; height: 26px; border-radius: 50%;
+    background: var(--text); color: var(--surface); font-family: var(--mono); font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0 24px; }
+  th { background: var(--border); padding: 8px 12px; text-align: left; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  td:first-child { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-tag">Visceral Technology · C# for Unity — Session 1</div>
+    <h1><em>Coin Rush</em><br>Instructor Guide</h1>
+    <div class="cover-sub">A 2-hour live walkthrough for Unity 6 + URP · 3D top-down · All core concepts covered</div>
+    <div class="cover-pills">
+      <span class="pill green">Variables & Types</span>
+      <span class="pill green">Collections (List)</span>
+      <span class="pill green">Casting</span>
+      <span class="pill green">Enum</span>
+      <span class="pill green">Interface</span>
+      <span class="pill green">Events & Delegates</span>
+      <span class="pill green">Coroutines</span>
+      <span class="pill green">ScriptableObject</span>
+      <span class="pill green">Singleton</span>
+      <span class="pill green">Properties</span>
+    </div>
+  </div>
+
+  <!-- CONCEPT MAP -->
+  <h2>What the student will encounter</h2>
+  <p>Every concept is taught through the game's needs — not in isolation. When you open a file, you point to a real problem the game has and show how the concept solves it.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Variables & SerializeField</div><div class="cc-where">PlayerHealth.cs · CoinData.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">List&lt;T&gt; collection</div><div class="cc-where">CoinSpawner.cs · EnemySpawner.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Casting (float → int)</div><div class="cc-where">GameManager.cs · Coin.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Enum state machine</div><div class="cc-where">EnemyData.cs · EnemyController.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Interface</div><div class="cc-where">ICollectable.cs · IDamageable.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Events & Delegates</div><div class="cc-where">GameEvents.cs (all scripts listen)</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Coroutine</div><div class="cc-where">Coin.cs · CoinSpawner.cs · GameManager.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">ScriptableObject</div><div class="cc-where">CoinData.cs · EnemyData.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Singleton</div><div class="cc-where">GameManager.cs</div></div>
+    <div class="concept-card"><div class="cc-label">Concept</div><div class="cc-title">Properties { get; }</div><div class="cc-where">GameManager.cs · PlayerHealth.cs</div></div>
+  </div>
+
+  <!-- FILE MAP -->
+  <h2>Project file map</h2>
+  <div class="file-tree">
+<span class="ft-dir">CoinRush/</span>
+  <span class="ft-dir">Scripts/</span>
+    <span class="ft-dir">Interfaces/</span>
+      <span class="ft-file">  ICollectable.cs</span>    <span class="ft-note">← open FIRST</span>
+      <span class="ft-file">  IDamageable.cs</span>
+    <span class="ft-dir">Data/</span>
+      <span class="ft-file">  CoinData.cs</span>         <span class="ft-note">← ScriptableObject</span>
+      <span class="ft-file">  EnemyData.cs</span>        <span class="ft-note">← ScriptableObject + Enum</span>
+    <span class="ft-dir">Managers/</span>
+      <span class="ft-file">  GameEvents.cs</span>       <span class="ft-note">← Events & Delegates</span>
+      <span class="ft-file">  GameManager.cs</span>      <span class="ft-note">← Singleton, events, coroutine</span>
+      <span class="ft-file">  CoinSpawner.cs</span>      <span class="ft-note">← List&lt;T&gt;, coroutine</span>
+      <span class="ft-file">  EnemySpawner.cs</span>     <span class="ft-note">← List&lt;T&gt;</span>
+      <span class="ft-file">  ArenaBuilder.cs</span>     <span class="ft-note">← array, for loop</span>
+    <span class="ft-dir">Collectibles/</span>
+      <span class="ft-file">  Coin.cs</span>             <span class="ft-note">← implements ICollectable</span>
+    <span class="ft-dir">Player/</span>
+      <span class="ft-file">  PlayerController.cs</span> <span class="ft-note">← variables, Time.deltaTime</span>
+      <span class="ft-file">  PlayerHealth.cs</span>     <span class="ft-note">← implements IDamageable</span>
+    <span class="ft-dir">Enemy/</span>
+      <span class="ft-file">  EnemyController.cs</span>  <span class="ft-note">← enum switch, interface call</span>
+    <span class="ft-dir">UI/</span>
+      <span class="ft-file">  UIManager.cs</span>        <span class="ft-note">← events, casting, PlayerPrefs</span>
+  </div>
+
+  <!-- SETUP -->
+  <h2>Setup before the session</h2>
+  <ol class="steps">
+    <li>Open your existing Unity 6 + URP project (or create a new URP 3D project).</li>
+    <li>Import the package: <strong>Window → Package Manager → + → Add package from disk</strong> → select <code>package.json</code>.</li>
+    <li>In Unity menu: <strong>CoinRush → 2. Create Default ScriptableObjects</strong>. This generates the CoinData and EnemyData assets in <code>Assets/CoinRush/Data/</code>.</li>
+    <li>Create a new scene. Run <strong>CoinRush → 1. Build Scene</strong> to auto-place the arena, player, camera, and manager objects.</li>
+    <li>Create two primitive Prefabs manually (this is intentional — students see it happen):
+      <br>• <strong>Coin Prefab</strong>: Cylinder, scale (0.4, 0.1, 0.4), add <code>Coin.cs</code>, add a Trigger SphereCollider, assign a <code>CoinData</code> asset.
+      <br>• <strong>Enemy Prefab</strong>: Sphere, scale (0.8, 0.8, 0.8), add <code>EnemyController.cs</code>, assign <code>PatrolEnemy</code> data.
+    </li>
+    <li>Assign Coin and Enemy prefabs to <code>CoinSpawner</code> and <code>EnemySpawner</code> in the Inspector.</li>
+    <li>Build a minimal UI Canvas with three TMP Text objects (Score, Timer, Lives) and wire them up in <code>UIManager</code>.</li>
+    <li>Press <strong>Play</strong> and verify coins spawn, enemy patrols, and player moves. Fix any missing references.</li>
+  </ol>
+
+  <div class="callout warn">
+    <strong>Do this the night before.</strong> Setup should be invisible during the session. The 2 hours are for explaining code, not fixing import errors.
+  </div>
+
+  <!-- WALKTHROUGH TIMELINE -->
+  <h2>Session walkthrough — 120 minutes</h2>
+
+  <div class="timeline">
+
+    <div class="tl-item" data-time="0–5 min">
+      <div class="tl-title">Play the game first — no explanation</div>
+      <div class="tl-body">Press Play. Let the student play for 2–3 minutes. Don't say anything. Let them feel what the game does before you explain how. After they die or time out, ask: "What do you think is happening in the code right now?"</div>
+    </div>
+
+    <div class="tl-item" data-time="5–15 min">
+      <div class="tl-title">Variables — open CoinData.cs + PlayerHealth.cs</div>
+      <div class="tl-body">
+        Point at <code>pointValue = 10</code>. Say: "This is a variable. It holds a number. Change it to 100, press Play. Now each coin is worth 100 points."<br><br>
+        Show <code>int</code> vs <code>float</code>. "Why is speed a float and lives an int?" (Speed needs decimals. Lives don't.)<br><br>
+        Show <code>[SerializeField]</code> vs <code>public</code>. "SerializeField lets the Inspector see it, but keeps it private — only this script can change it. Public means anyone can."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="15–25 min">
+      <div class="tl-title">ScriptableObject — open CoinData.cs in the Project window</div>
+      <div class="tl-body">
+        Click the <code>GoldCoin.asset</code> file in Project. Show the Inspector — it has all the fields from the script but it's not attached to any GameObject.<br><br>
+        "This is a ScriptableObject. It's pure data. Duplicate it, call it DiamondCoin, set pointValue to 50 and color to cyan. Now assign it to a second coin prefab. Two coin types, zero new code."<br><br>
+        Key message: "Code and data should be separate. ScriptableObjects enforce that."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="25–35 min">
+      <div class="tl-title">Interface — open ICollectable.cs then Coin.cs</div>
+      <div class="tl-body">
+        "An interface is a contract. It says: anything that implements me MUST have these methods."<br><br>
+        Show <code>ICollectable.cs</code> — just method signatures, no body. Then open <code>Coin.cs</code> — show the <code>: ICollectable</code> declaration and the implemented methods.<br><br>
+        "If we add a gem pickup later, it also implements ICollectable. The player code never changes — it just calls <code>GetPointValue()</code> on whatever it touches."<br><br>
+        Show <code>IDamageable.cs</code> — "Same idea. Enemy calls <code>target.TakeDamage()</code>. It doesn't know if target is the player or a destructible crate."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="35–50 min">
+      <div class="tl-title">Events — open GameEvents.cs, then compare to naive approach</div>
+      <div class="tl-body">
+        First, describe the bad way: "Coin could find GameManager and call AddScore() directly. But then Coin must import and reference GameManager. What if GameManager is renamed? Coin breaks."<br><br>
+        Show <code>GameEvents.cs</code>. "Instead, Coin broadcasts. It shouts into the air: 'A coin was collected, here are the points.' Anyone listening reacts."<br><br>
+        Open <code>UIManager.cs</code> — show <code>OnEnable</code> with <code>+=</code> subscriptions. "UIManager tunes into the broadcast." Open <code>GameManager.cs</code> — same pattern.<br><br>
+        Live demo: add a line to <code>HandleCoinCollected</code> in <code>GameManager</code> that also logs to Console. Show that Coin.cs didn't change at all.
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="50–60 min">
+      <div class="tl-title">Collections — open CoinSpawner.cs</div>
+      <div class="tl-body">
+        "We need to track all spawned coins. How?" Ask the student to guess before showing code.<br><br>
+        Show <code>List&lt;GameObject&gt; _activeCoins</code>. "A List is like a bag. We <code>Add()</code> when we spawn, <code>Remove()</code> when collected, <code>Count</code> to check how many."<br><br>
+        Show <code>RemoveAll(c => c == null)</code>. "When Destroy() is called on a coin, Unity destroys the object but the slot in our list becomes null. We clean those up." This naturally introduces lambda syntax briefly.<br><br>
+        Point to <code>EnemySpawner.cs</code> — "Exact same pattern. List is the right tool whenever you need a resizable, trackable collection."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="60–70 min">
+      <div class="tl-title">Casting — three examples across three files</div>
+      <div class="tl-body">
+        <strong>Example 1 — GameManager.cs:</strong> <code>public int TimeLeft => Mathf.CeilToInt(_timeLeft);</code> — "_timeLeft is a float. The UI wants a whole number. We cast it here, once, so every caller gets an int."<br><br>
+        <strong>Example 2 — CoinSpawner.cs:</strong> <code>int prefabIndex = Random.Range(0, coinPrefabs.Length);</code> — "Random.Range with int parameters returns int. With float parameters, it returns float. Good example of method overloading."<br><br>
+        <strong>Example 3 — Coin.cs:</strong> <code>Mathf.RoundToInt(data.lifetime)</code> in the Debug.Log — "(int) truncates. Mathf.RoundToInt rounds. Show what (int)3.9f gives versus Mathf.RoundToInt(3.9f)."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="70–85 min">
+      <div class="tl-title">Enum — open EnemyData.cs then EnemyController.cs</div>
+      <div class="tl-body">
+        "The enemy has two modes: Patrol and Chase. We could use an int (0 = Patrol, 1 = Chase). But what stops someone setting it to 99?"<br><br>
+        Show <code>enum EnemyState { Patrol, Chaser }</code>. "An enum restricts the value to only valid options. It also makes the switch statement read like English."<br><br>
+        Open <code>EnemyController.cs</code>, show the <code>switch (_state)</code>. "When state is Patrol, run patrol code. When it's Chaser, run chase code. Changing behaviour is one line: <code>_state = EnemyState.Chaser;</code>"<br><br>
+        Live tweak: change the patrol enemy's <code>type</code> in the Inspector to Chaser, press Play. Show the enemy immediately starts chasing.
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="85–100 min">
+      <div class="tl-title">Coroutine — open CoinSpawner.cs + Coin.cs + GameManager.cs</div>
+      <div class="tl-body">
+        "We need to spawn a coin every 2 seconds. Could we use Update()? Yes, with a timer variable. But then Update() has to manage that state every frame."<br><br>
+        Show <code>IEnumerator SpawnLoop()</code>. "A coroutine runs alongside the game. <code>yield return new WaitForSeconds(2f)</code> pauses it without pausing anything else."<br><br>
+        Show three coroutine uses:
+        <br>• <code>CoinSpawner</code> — repeating spawn loop
+        <br>• <code>Coin.AutoDespawn</code> — single delay then action
+        <br>• <code>PlayerHealth.InvincibilityFrames</code> — timed state with visual feedback
+        <br><br>
+        "Three different needs, same tool."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="100–110 min">
+      <div class="tl-title">Singleton + Properties — open GameManager.cs</div>
+      <div class="tl-body">
+        Show <code>public static GameManager Instance</code>. "Static means there's one per class, not one per object. Instance holds the one GameManager. Any script can type <code>GameManager.Instance.Score</code> — no Inspector wiring needed."<br><br>
+        Show the Awake guard: "If a second GameManager somehow appears, destroy it. Singleton enforces the rule in code."<br><br>
+        Show the properties: <code>public int Score => _score;</code>. "Anyone can read Score. Nobody outside this class can set _score directly. The property is a window, not a door."
+      </div>
+    </div>
+
+    <div class="tl-item" data-time="110–120 min">
+      <div class="tl-title">Challenge round — live modification</div>
+      <div class="tl-body">
+        Give the student one of these mini-challenges to attempt live:<br><br>
+        <strong>Easy:</strong> "Create a third coin type — a 'Bomb' worth -20 points. Duplicate GoldCoin.asset, change pointValue to -20 and color to red."<br><br>
+        <strong>Medium:</strong> "Add a 2x score multiplier. If the player collects 5 coins in a row without being hit, every coin is worth double. Where in the code would this live?"<br><br>
+        <strong>Hard:</strong> "Add an IHealable interface. Create a heart pickup that restores 1 life when collected. What methods does the interface need?"
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONCEPT REFERENCE TABLE -->
+  <h2>Quick concept reference</h2>
+  <table>
+    <thead><tr><th>Concept</th><th>File</th><th>One-line explanation</th></tr></thead>
+    <tbody>
+      <tr><td>int, float, bool</td><td>CoinData.cs, PlayerHealth.cs</td><td>Types restrict what a variable can hold</td></tr>
+      <tr><td>[SerializeField]</td><td>every script</td><td>Private + visible in Inspector — best practice</td></tr>
+      <tr><td>ScriptableObject</td><td>CoinData.cs, EnemyData.cs</td><td>Data asset. Lives in Project, not in scene</td></tr>
+      <tr><td>Interface</td><td>ICollectable.cs, IDamageable.cs</td><td>A contract any class can sign</td></tr>
+      <tr><td>event + Action&lt;T&gt;</td><td>GameEvents.cs</td><td>Broadcast without knowing who's listening</td></tr>
+      <tr><td>List&lt;T&gt;</td><td>CoinSpawner.cs, EnemySpawner.cs</td><td>Resizable collection — add/remove at runtime</td></tr>
+      <tr><td>Casting</td><td>GameManager.cs, Coin.cs</td><td>Convert between types explicitly</td></tr>
+      <tr><td>enum</td><td>EnemyData.cs, EnemyController.cs</td><td>Named set of valid options</td></tr>
+      <tr><td>Coroutine / yield</td><td>CoinSpawner, Coin, PlayerHealth</td><td>Pause a method without pausing the game</td></tr>
+      <tr><td>Singleton</td><td>GameManager.cs</td><td>One instance, accessible from anywhere</td></tr>
+      <tr><td>Property { get; }</td><td>GameManager.cs, PlayerHealth.cs</td><td>Read access without write access</td></tr>
+      <tr><td>Time.deltaTime</td><td>PlayerController.cs, EnemyController.cs</td><td>Frame-rate independent movement</td></tr>
+      <tr><td>PlayerPrefs</td><td>GameManager.cs, UIManager.cs</td><td>Simple persistent key-value save</td></tr>
+    </tbody>
+  </table>
+
+  <!-- QA -->
+  <h2>Common student questions</h2>
+
+  <h3>"Why not just make everything public?"</h3>
+  <p>If everything is public, any script can change any value. You open <code>GameManager._score</code> to modification from 50 different scripts. A bug changes score unexpectedly — which of the 50 scripts did it? Private fields narrow the search to one file.</p>
+
+  <h3>"Why do we need an interface when we could use inheritance?"</h3>
+  <p>A class can only inherit from one parent. But it can implement many interfaces. <code>TreasureChest</code> might already extend <code>Interactable</code>. It can't also extend <code>Collectable</code>. But it can implement both <code>IInteractable</code> and <code>ICollectable</code>.</p>
+
+  <h3>"What's the difference between Awake and Start?"</h3>
+  <p>Awake runs first, for all objects, before any Start runs. Use Awake to set up internal references (<code>GetComponent</code>). Use Start to reference other objects — by then all Awakes have run, so other components are ready.</p>
+
+  <h3>"Why yield return null instead of yield return new WaitForSeconds(0)?"</h3>
+  <p>Both wait one frame. <code>yield return null</code> is clearer — it explicitly means "resume next frame." <code>WaitForSeconds(0)</code> works but is misleading: it looks like it waits zero seconds, but actually waits one frame.</p>
+
+  <h3>"Could we use Update() instead of a coroutine for the timer?"</h3>
+  <p>Yes. Show the alternative: a <code>float _timer</code> variable decremented in Update. It works. But the timer logic is mixed into Update with everything else. The coroutine version reads as a self-contained story: wait → do thing → wait → do thing. Easier to follow.</p>
+
+  <div class="callout tip">
+    <strong>Closing note for instructors</strong>
+    The goal isn't memorisation. It's pattern recognition. If the student can look at an unfamiliar script and say "oh, this is using the observer pattern — that's why there's += here" — that's the win. All of these concepts will appear again in every Unity project they ever build.
+  </div>
+
+</div>
+</body>
+</html>
